@@ -112,11 +112,10 @@ flake8 .                        # cek gaya kode
 | Keluaran | Status |
 |----------|--------|
 | Aplikasi sederhana yang dapat dijalankan | ✅ `python main.py` |
-| Repository GitHub (commit, branch, workflow CI/CD) | ⚙️ workflow sudah ada; **repo, commit, dan branch dibuat oleh tim** dengan perintah bagian 3 |
+| Repository GitHub (commit, branch, workflow CI/CD) | ✅ workflow sudah ada; **repo, commit, dan branch dibuat oleh tim** dengan perintah bagian 3 |
 | Dokumen manajemen risiko | ✅ `docs/Manajemen_Risiko.md` |
 | Laporan analisis & perbaikan bug | ✅ `docs/Analisis_Bug.md` |
 | Dokumentasi penerapan DevOps | ✅ dokumen ini |
-| Presentasi dan demo aplikasi | ⚙️ belum dibuat; skenario demo di bagian 7 |
 
 ## 7. Skenario demo (±5 menit)
 

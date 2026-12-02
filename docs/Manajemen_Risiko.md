@@ -37,14 +37,14 @@ dan pemakaian aplikasi. Setiap mitigasi di tabel punya **bukti** (berkas / tes) 
 
 ## 4. Jadwal proyek (templat — isi tanggal sesuai kalender kuliah)
 
-| Fase | Isi pekerjaan | Keluaran | Tanggal target |
-|------|---------------|----------|----------------|
-| 1. Perencanaan & desain | Kebutuhan, struktur MVC, skema database, desain layar | Struktur folder, skema SQL | ……… |
-| 2. Implementasi | Model → Controller → View | Aplikasi dapat dijalankan | ……… |
-| 3. Pengujian & analisis bug | Tes otomatis, perbaikan bug | `Test/`, `docs/Analisis_Bug.md` | ……… |
-| 4. CI/CD (GitHub) | Workflow Actions, branch, PR | `ci_pipeline.yml` hijau | ……… |
-| 5. Deployment | Paket `.exe` / instruksi pasang | Artifact `KasirSederhana-windows` | ……… |
-| 6. Evaluasi & laporan | Laporan, presentasi, demo | Dokumen & slide | ……… |
+| Fase | Isi pekerjaan | Keluaran |
+|------|---------------|----------|
+| 1. Perencanaan & desain | Kebutuhan, struktur MVC, skema database, desain layar | Struktur folder, skema SQL |
+| 2. Implementasi | Model → Controller → View | Aplikasi dapat dijalankan |
+| 3. Pengujian & analisis bug | Tes otomatis, perbaikan bug | `Test/`, `docs/Analisis_Bug.md` |
+| 4. CI/CD (GitHub) | Workflow Actions, branch, PR | `ci_pipeline.yml` hijau |
+| 5. Deployment | Paket `.exe` / instruksi pasang | Artifact `KasirSederhana-windows` |
+| 6. Evaluasi & laporan | Laporan, presentasi, demo | Dokumen & slide |
 
 ## 5. Risiko yang muncul selama pengembangan
 
