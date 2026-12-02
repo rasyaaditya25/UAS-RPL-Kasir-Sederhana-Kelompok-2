@@ -1,0 +1,13 @@
+env/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+kasir.db
+struk/
+laporan/
+build/
+dist/
+*.spec

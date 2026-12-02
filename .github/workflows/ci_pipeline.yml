@@ -1,0 +1,73 @@
+name: CI/CD Kasir Sederhana
+
+# Pipeline otomatis: setiap push / pull request akan di-lint, di-build (compile)
+# dan diuji. Push ke branch main yang lolos akan menghasilkan paket aplikasi.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    name: Lint, Build & Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Pasang dependensi sistem (Tk + layar virtual)
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
+
+      - name: Pasang dependensi Python
+        run: python -m pip install --upgrade pip && pip install -r requirements-dev.txt
+
+      - name: Lint (flake8)
+        run: flake8 .
+
+      - name: Build - cek kompilasi seluruh modul
+        run: python -m compileall -q Config Model Controllers Views main.py
+
+      - name: Test otomatis (pytest + coverage)
+        run: >
+          xvfb-run -a python -m pytest -v
+          --cov=Config --cov=Model --cov=Controllers
+          --cov-report=term-missing --cov-fail-under=85
+
+  package:
+    name: Deployment - bangun aplikasi Windows (.exe)
+    needs: build-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang dependensi
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt pyinstaller
+
+      - name: Build dengan PyInstaller
+        run: pyinstaller --noconfirm --windowed --name KasirSederhana --collect-all customtkinter main.py
+
+      - name: Unggah hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: KasirSederhana-windows
+          path: dist/KasirSederhana
