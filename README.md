@@ -22,8 +22,6 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Saat pertama dijalankan, `kasir.db` dibuat otomatis berisi 14 produk contoh.
-
 ## Struktur
 
 ```
