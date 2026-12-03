@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+coverage.xml
 kasir.db
 struk/
 laporan/
